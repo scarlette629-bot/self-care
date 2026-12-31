@@ -1,4 +1,4 @@
-# SELF-CARE v1.07
+# SELF-CARE v.0.7
 
 ## 自訂檢驗管理
 
@@ -14,7 +14,7 @@
 - 沿用既有 IndexedDB 資料庫名稱、資料版本與紀錄 ID，不清除資料、不執行破壞性遷移。
 - 自訂定義及封存狀態包含在既有完整加密 JSON 備份／還原資料中。
 - 專案目前沒有自動雲端 CSV 同步。CSV 是手動匯入／匯出健康紀錄；既有 CSV 欄位與格式不需變更。
-- 沿用 GitHub Pages 原網址。Release tag 為 `v1.07`，保留舊版 release 與 tag。
+- 沿用 GitHub Pages 原網址。Release tag 為 `v.0.7`，保留舊版 release 與 tag。
 
 ## 驗證
 
