@@ -1,7 +1,1 @@
-import type { HealthRecord } from './model';
-// Keep the latest record's pair together, including intentional blank limits.
-export function referenceDefaults(metricId: string, records: HealthRecord[], editing?: HealthRecord) {
-  const source = editing ?? records.filter(r => r.metricId === metricId)
-    .reduce<HealthRecord | undefined>((latest,r) => !latest || Date.parse(r.at) >= Date.parse(latest.at) ? r : latest, undefined);
-  return { low: source?.low, high: source?.high, lowExclusive: source?.lowExclusive, highExclusive: source?.highExclusive };
-}
+Yªηx-®ιάjΧΆλiΊΪ+§j[h‘ιάΆινγMSΆΦ¥ΆλiΊΩbλ6Ϋ^›bh¥κίΆΉ­…β'Ψ–,ήηΪΊ[C®+ή²^­«bΆz'¶…W’ΚΛ^θΎ'^­φΆ•ηZ[\ά\HΘX[™XΫά™Y]XΘH›ΫH	Λ‹Ϋ[Ω[	ΞΓB‹ΛΘΩY\H]\έ™XΫ}5¶‰ΛkΊwµηu•ΡΙ¥όΉΙ•™•Ι•Ή•1½ά°΅¥ θµ•ΡΙ¥όΉΙ•™•Ι•Ή•!¥ °±½έα±ΥΝ¥Ω”θµ•ΡΙ¥όΉΙ•™•Ι•Ή•1½έα±ΥΝ¥Ω”°΅¥΅α±ΥΝ¥Ω”θµ•ΡΙ¥όΉΙ•™•Ι•Ή•!¥΅α±ΥΝ¥Ω”τμ4)τ4
