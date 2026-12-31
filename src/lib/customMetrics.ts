@@ -1,1 +1,31 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíãŸS¢Ö¥¢ëiºÙbë6Û^š›bžh¥êß¢¹­…â'ŠØš–,ÞçÚº[C®+Þ²Š^­«b¢z'¶…ŠW’ÊË^ššè¾'^­ö¢•çZ[\Ü\HÈ˜XÚÝ\Y]šXÈHœ›ÛH‹‹Û[Ù[ŽÂ‚™^Ü[˜Ý[ÛˆØ]™PÝ\ÝÛSY_~}¶‰žËkºwµçy™¥±Ñ•È ¡¥Ñ•µ%¤€ôø¥Ñ•µ%€„ôô¥¤°(€€€€€¡½µ•QÉ•¹‘5•ÑÉ¥Œèˆ¹Í•ÑÑ¥¹Ì¹¡½µ•QÉ•¹‘5•ÑÉ¥Œ€ôôô¥€üÕ¹‘•™¥¹•€èˆ¹Í•ÑÑ¥¹Ì¹¡½µ•QÉ•¹‘5•ÑÉ¥Œ°(€€€ô°(€ôì)ô
+import type { Backup, Metric } from "./model";
+
+export function saveCustomMetric(b: Backup, metric: Metric, editingId?: string): Backup {
+  if (!metric.custom) throw new Error("åªèƒ½å„²å­˜ä½¿ç”¨è€…å»ºç«‹çš„è‡ªè¨‚é …ç›®");
+  if (editingId) {
+    if (!b.custom.some((item) => item.id === editingId && item.custom))
+      throw new Error("åªå¯ç·¨è¼¯ä½¿ç”¨è€…å»ºç«‹çš„è‡ªè¨‚é …ç›®");
+    return {
+      ...b,
+      custom: b.custom.map((item) => item.id === editingId ? { ...metric, id: editingId, custom: true } : item),
+    };
+  }
+  if (b.custom.some((item) => item.id === metric.id))
+    throw new Error("è‡ªè¨‚é …ç›®è­˜åˆ¥ç¢¼å·²å­˜åœ¨");
+  return { ...b, custom: [...b.custom, metric] };
+}
+
+export function archiveCustomMetric(b: Backup, id: string): Backup {
+  if (!b.custom.some((item) => item.id === id && item.custom))
+    throw new Error("åªå¯åˆªé™¤ä½¿ç”¨è€…å»ºç«‹çš„è‡ªè¨‚é …ç›®");
+  return {
+    ...b,
+    custom: b.custom.map((item) => item.id === id ? { ...item, archived: true } : item),
+    settings: {
+      ...b.settings,
+      homeMetricIds: b.settings.homeMetricIds?.filter((itemId) => itemId !== id),
+      hidden: b.settings.hidden.filter((itemId) => itemId !== id),
+      homeTrendMetric: b.settings.homeTrendMetric === id ? undefined : b.settings.homeTrendMetric,
+    },
+  };
+}

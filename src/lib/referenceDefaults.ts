@@ -1,1 +1,12 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíãMS¢Ö¥¢ëiºÙbë6Û^š›bžh¥êß¢¹­…â'ŠØš–,ÞçÚº[C®+Þ²Š^­«b¢z'¶…ŠW’ÊË^ššè¾'^­ö¢•çZ[\Ü\HÈX[™XÛÜ™Y]šXÈHœ›ÛH	Ë‹Û[Ù[	ÎÃB‹ËÈÙY\H]\Ý™XÛ}5¶‰žËkºwµçu•ÑÉ¥Œü¹É•™•É•¹•1½Ü°¡¥ èµ•ÑÉ¥Œü¹É•™•É•¹•!¥ °±½Ýá±ÕÍ¥Ù”èµ•ÑÉ¥Œü¹É•™•É•¹•1½Ýá±ÕÍ¥Ù”°¡¥¡á±ÕÍ¥Ù”èµ•ÑÉ¥Œü¹É•™•É•¹•!¥¡á±ÕÍ¥Ù”ôì4)ô4
+import type { HealthRecord, Metric } from './model';
+// Keep the latest record's pair together, including intentional blank limits.
+export function referenceDefaults(metricId: string, records: HealthRecord[], editing?: HealthRecord, metric?: Metric) {
+  if (editing) return { low: editing.low, high: editing.high, lowExclusive: editing.lowExclusive, highExclusive: editing.highExclusive };
+  if (metric?.referenceLow !== undefined || metric?.referenceHigh !== undefined)
+    return { low: metric.referenceLow, high: metric.referenceHigh, lowExclusive: metric.referenceLowExclusive, highExclusive: metric.referenceHighExclusive };
+  const source = records.filter(r => r.metricId === metricId)
+    .reduce<HealthRecord | undefined>((latest,r) => !latest || Date.parse(r.at) >= Date.parse(latest.at) ? r : latest, undefined);
+  return source
+    ? { low: source.low, high: source.high, lowExclusive: source.lowExclusive, highExclusive: source.highExclusive }
+    : { low: metric?.referenceLow, high: metric?.referenceHigh, lowExclusive: metric?.referenceLowExclusive, highExclusive: metric?.referenceHighExclusive };
+}
